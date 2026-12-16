@@ -9,5 +9,10 @@ use Symfony\Component\Console\Application;
 $app = new Application();
 $app->setName('Json2Dto');
 
-$app->add(new GenerateDto());
+$command = new GenerateDto();
+if (method_exists($app, 'addCommand')) {
+    $app->addCommand($command);
+} else {
+    $app->add($command);
+}
 $app->run();

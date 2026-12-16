@@ -21,7 +21,7 @@ class GenerateDto extends Command
     private const EXIT_INVALID_NAMESPACE = 3;
     private const EXIT_INVALID_MULTIPART = 4;
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('generate')
             ->setDescription('Generate DTO from a json string or jsonL file')
@@ -35,7 +35,7 @@ class GenerateDto extends Command
             ->addOption('dry', null, InputOption::VALUE_NONE, 'Dry run, print generated files');
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $decoded = null;
         $inputPath = $input->getArgument('json');
